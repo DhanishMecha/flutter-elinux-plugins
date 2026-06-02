@@ -335,6 +335,12 @@ GstBusSyncReply GstAudioPlayer::HandleGstMessage(GstBus* bus,
       }
       break;
     }
+    case GST_MESSAGE_ASYNC_DONE:
+    case GST_MESSAGE_DURATION_CHANGED: {
+      int64_t duration = self->GetDuration();
+      self->stream_handler_->OnNotifyDuration(self->player_id_, duration);
+      break;
+    }
     case GST_MESSAGE_EOS:
       self->is_completed_ = true;
       break;
